@@ -1,0 +1,6 @@
+# /prop28 moved to clearAMS, which is where the Prop 28 guidance lives.
+# A permanent redirect passes the page's search standing to clearams.app
+# instead of having the two sites compete for the same Prop 28 searches.
+/prop28        https://clearams.app/prop-28  301
+/prop28/       https://clearams.app/prop-28  301
+/prop28.html   https://clearams.app/prop-28  301

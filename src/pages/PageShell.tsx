@@ -6,10 +6,10 @@ const SITE_LINKS = [
   {name: 'Products', href: '/products'},
   {name: 'Company', href: '/company'},
   {name: 'Security & Compliance', href: '/compliance'},
-  {name: 'Prop 28 Research', href: '/prop28'},
+  {name: 'Prop 28 Guide', href: 'https://clearams.app/prop-28'},
 ];
 
-/** Shared chrome for the standalone info pages (/compliance, /prop28). */
+/** Shared chrome for the standalone info pages (/compliance). */
 export function PageShell({
   eyebrow,
   title,

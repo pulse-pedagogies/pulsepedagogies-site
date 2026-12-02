@@ -96,8 +96,8 @@ export function Contact({onOpenForm}: {onOpenForm: () => void}) {
             <a href="/compliance" className="hover:text-brand-orange transition-colors">
               Security &amp; Compliance
             </a>
-            <a href="/prop28" className="hover:text-brand-orange transition-colors">
-              Prop 28 Research
+            <a href="https://clearams.app/prop-28" className="hover:text-brand-orange transition-colors">
+              Prop 28 Guide
             </a>
             <a href="#top" className="hover:text-brand-orange transition-colors">
               Back to top ↑
