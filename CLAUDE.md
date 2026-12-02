@@ -224,7 +224,7 @@ No environment variables are needed for the marketing site.
 
 ## File Structure
 
-Six HTML entry points, each with its own React root. All are declared in `vite.config.ts` under
+Five HTML entry points, each with its own React root. (`/prop28` was removed on December 1, 2026: it now 301-redirects to `clearams.app/prop-28` via `public/_redirects`, so the two sites stop competing for the same Prop 28 searches.) All are declared in `vite.config.ts` under
 `build.rollupOptions.input` — **add a page there and to the `prettyUrls` list in the same file, or
 it will not build and will not resolve without the `.html`.**
 
@@ -233,7 +233,6 @@ pulsepedagogies-site/
 ├── index.html          → src/portfolio/main.tsx  → PortfolioPage   ← THE LANDING PAGE
 ├── company.html        → src/main.tsx            → App.tsx         ← long-form company page
 ├── products.html       → src/pages/products-main.tsx → ProductsPage ← product detail
-├── prop28.html         → src/pages/prop28-main.tsx
 ├── compliance.html     → src/pages/compliance-main.tsx
 ├── builder.html        → src/builder/main.tsx
 └── src/
@@ -324,7 +323,7 @@ Always push from the `main` branch. Cloudflare auto-deploys on every push.
 
 ## Working Notes
 
-- **Not a single-page app.** Six entry points — see File Structure above. `src/App.tsx` is the
+- **Not a single-page app.** Five entry points — see File Structure above. `src/App.tsx` is the
   `/company` page, not the landing page.
 - Images are served from `/public/` (e.g. `/satenik.jpg`)
 - The VAPA Pulse Cloudflare Stream video now lives on `/products`, not on the landing page
