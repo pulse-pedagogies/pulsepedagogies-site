@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clause contract oracle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tool a principal opens between classes, calm and exact
+   IDEA the bound union contract with a labor-relations lawyer's margin notes: every answer is the clause itself, cited
+   PICTURE the live answer: verbatim clause beside the open contract, and a day-strip clock counting working days to the deadline
+   COLOUR Pulse paper ground, ink, Pulse orange for citations and the deadline; night is ink with paper text
+   TYPE Cormorant Garamond for contract language and titles, Inter for the tool
+   LAYOUT laptop: ask + answer left, the contract binder right (sticky); phone: ask, answer, binder, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F5F2ED,#141312);--ink:light-dark(#1A1A1A,#F2EEE8);--mute:light-dark(#5f5a53,#aaa39a);--rule:light-dark(#d9d3ca,#34302c);--panel:light-dark(#fffdf9,#1d1b19);--or:#FF6321;--orink:light-dark(#b83c0c,#ff8a55);--ortint:light-dark(#ffe6da,#3a2219);--ok:light-dark(#2f6b3a,#86c995)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{border-bottom:1px solid var(--rule);padding-block:14px}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.mark{display:flex;align-items:baseline;gap:10px}
+.mark b{font:700 30px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em}
+.mark span{color:var(--mute);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.app{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.binder{position:sticky;top:16px;max-height:calc(100svh - 32px)}}
+h1{font:600 clamp(32px,4.2vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 18px;max-width:62ch}
+form.ask{display:flex;gap:8px;background:var(--panel);border:1.5px solid var(--ink);border-radius:14px;padding:6px}
+form.ask input{flex:1;font:16px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 10px;outline:none}
+form.ask:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 45%,transparent)}
+button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;cursor:pointer}
+.go{background:var(--or);color:#1A1A1A;border:0;padding:0 18px}
+.go:hover{filter:brightness(1.06)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chips button{font-weight:500;font-size:14px;min-height:36px;padding:6px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;text-align:left}
+.chips button:hover{border-color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.q{color:var(--mute);font-size:14px;margin:0 0 6px}
+.basis{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.basis.contract{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.basis.mou{background:var(--ortint);color:var(--orink)}
+.basis.none{background:color-mix(in srgb,var(--mute) 18%,transparent);color:var(--mute)}
+.short{font:600 clamp(22px,2.4vw,27px)/1.22 "Cormorant Garamond",Georgia,serif;margin:0 0 18px;text-wrap:pretty}
+h3{font-size:14px;font-weight:600;margin:20px 0 8px;color:var(--mute)}
+.quote{border-left:3px solid var(--or);padding:2px 0 2px 14px;margin:0 0 14px}
+.quote p{font:500 19px/1.4 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+.cite{background:none;border:0;padding:0;min-height:0;color:var(--orink);font:600 13px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.quote.am p{text-decoration:line-through;text-decoration-color:var(--orink);opacity:.7}
+.clock{border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}
+.due{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.due b{font:700 clamp(30px,3.6vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--orink);white-space:nowrap}
+.due span{color:var(--mute);font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px;margin-top:12px}
+.d{height:46px;border-radius:6px;border:1px solid var(--rule);display:grid;place-items:center;font-size:11px;line-height:1.1;text-align:center;color:var(--mute)}
+.d.w{border-color:var(--or);color:var(--ink)}
+.d.off{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--mute) 20%,transparent) 4px 5px)}
+.d.end{background:var(--or);color:#1A1A1A;font-weight:700;border-color:var(--or)}
+.d.s{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+ol.steps{margin:0;padding-left:20px}
+ol.steps li{margin-bottom:6px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:0 14px;font-size:14px}
+.binder{background:var(--panel);border:1px solid var(--rule);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.bhead{flex:none;padding:16px 20px 12px;border-bottom:1px solid var(--rule)}
+.bhead h2{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.bhead p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.toc{flex:none;display:flex;gap:6px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid var(--rule)}
+.toc button{flex:none;min-height:34px;font-size:13px;font-weight:500;padding:0 10px;border:1px solid var(--rule);background:transparent;color:var(--ink)}
+.toc button.on{border-color:var(--or);color:var(--orink)}
+.pages{position:relative;overflow-y:auto;padding:6px 20px 20px;max-height:62svh}
+@media(min-width:900px){.pages{max-height:none;flex:1}}
+.art h4{font:700 19px/1.2 "Cormorant Garamond",Georgia,serif;margin:18px 0 6px}
+.art.mou h4,.art.ruling h4{color:var(--orink)}
+.sec{font:500 17px/1.45 "Cormorant Garamond",Georgia,serif;padding:6px 8px;margin:0 -8px;border-radius:8px;transition:background .4s}
+.sec b{font-family:Inter,sans-serif;font-size:12px;font-weight:700;margin-right:6px}
+.sec.hit{background:var(--ortint);box-shadow:inset 3px 0 0 var(--or)}
+.sec .note{display:block;font:500 12px/1.4 Inter,sans-serif;color:var(--orink);margin-top:3px}
+.spec{border-top:1px solid var(--rule)}
+.spec h2{font:600 clamp(28px,3.4vw,40px)/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin-top:22px}
+.grid4 h3{color:var(--ink);font-size:17px;margin:0 0 6px}
+.grid4 p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-size:14px;margin-top:12px}
+.bar{height:14px;background:var(--or);border-radius:3px}
+.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+ul.rules{padding-left:20px;margin:10px 0 0}
+ul.rules li{margin-bottom:8px}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){form.ask{flex-direction:column}.go{width:100%}.d{height:40px}}
+@media(prefers-reduced-motion:reduce){.sec{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:14px">
+  <div class="wrap">
+    <div class="mark"><b>Clause</b><span>a Pulse Pedagogies concept</span></div>
+    <span class="pill"><i></i>Certificated unit agreement 2024–2027 · 1 MOU · 1 resolved grievance</span>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap app">
+    <section>
+      <h1>Ask your contract. Get the clause, not a guess.</h1>
+      <p class="lede">For principals and assistant principals who need the answer before the next bell. Every answer quotes the agreement, cites the section, and counts the deadline in working days.</p>
+      <form class="ask" id="ask">
+        <input id="qin" type="text" autocomplete="off" aria-label="Ask a question about the contract" placeholder="e.g. A teacher filed a grievance. When is my response due?">
+        <button class="go" type="submit">Ask</button>
+      </form>
+      <div class="chips" id="chips" aria-label="Common questions"></div>
+      <article class="card" id="ans" aria-live="polite"></article>
+      <p class="small" style="margin-top:10px">Sample contract and sample school calendar, written for this concept. Clause answers from the agreement your district adopts; it is not legal advice.</p>
+    </section>
+
+    <aside class="binder" aria-label="The contract">
+      <div class="bhead"><h2>The agreement</h2><p>Cited language is highlighted. Amended text points to the MOU that changed it.</p></div>
+      <nav class="toc" id="toc"></nav>
+      <div class="pages" id="pages"></div>
+    </aside>
+  </div>
+</main>
+
+<section class="band spec">
+  <div class="wrap">
+    <h2>A principal shouldn't need a lawyer to schedule a staff meeting</h2>
+    <p class="lede" style="max-width:72ch">Site leaders consult the collective bargaining agreement for routine calls (prep coverage, observation notice, grievance timelines) and usually answer from memory or a phone call to HR. Clause makes the contract itself the fastest source, and refuses to answer from anywhere else.</p>
+    <div class="grid4">
+      <div><h3>Quotes before it paraphrases</h3><p>The short answer is built from retrieved sections only. Each claim links to the exact language, which opens in the binder beside it.</p></div>
+      <div><h3>Says when the contract is silent</h3><p>If no section addresses the question, Clause says so and hands the question to HR with the closest language attached, instead of inventing a rule.</p></div>
+      <div><h3>Knows which text is current</h3><p>MOUs, side letters and resolved grievances are layered over the base agreement with effective dates, so amended language is struck and the governing text is shown.</p></div>
+      <div><h3>Counts the clock</h3><p>Working-day deadlines run on the board-adopted school calendar, so breaks and holidays are skipped the way the contract means them to be.</p></div>
+    </div>
+
+    <div class="two" style="margin-top:44px">
+      <div>
+        <h2>How a contract gets in</h2>
+        <ol class="steps">
+          <li><b>Upload.</b> HR uploads the agreement PDF, every MOU and side letter, and grievance resolutions the district treats as binding practice.</li>
+          <li><b>Parse.</b> The text is split into its own article and section numbers, keeping the exact wording.</li>
+          <li><b>Verify once.</b> A labor relations lead reviews the parse and links each MOU to the sections it amends. Nothing answers until that is signed off.</li>
+          <li><b>Add the calendar.</b> The adopted instructional calendar defines working days for every clock.</li>
+          <li><b>Write playbooks (optional).</b> HR adds the "before you act" steps for common situations, in the district's own voice.</li>
+        </ol>
+        <h2 style="margin-top:36px">Guardrails</h2>
+        <ul class="rules">
+          <li>No employee data goes in. Questions are about situations; the question box warns when a name is typed and strips it from the log.</li>
+          <li>Every answer carries its basis: contract, contract plus MOU, or not addressed.</li>
+          <li>One unit per question. Certificated and classified agreements never mix in an answer.</li>
+          <li>The association can be offered the same read-only view. When both sides consult the same cited text, fewer disputes start from a misreading.</li>
+          <li>It informs a decision; it does not make one. Discipline and anything near it ends in "call HR".</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What the district learns</h2>
+        <p class="lede" style="margin:0">Anonymous counts of which sections leaders ask about show where training is needed, and where the contract language itself is unclear going into negotiations.</p>
+        <div class="bars" id="bars"></div>
+        <p class="small">Sample: one semester across 18 sites.</p>
+        <h2 style="margin-top:36px">Build plan</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>Phase</th><th>What ships</th><th>Proves</th></tr></thead>
+          <tbody>
+            <tr><td>Pilot</td><td>One unit's agreement, cited answers, working-day clocks, HR hand-off. 3 to 5 sites.</td><td>Leaders trust a cited answer over a phone call.</td></tr>
+            <tr><td>District</td><td>All units, MOU layering, HR playbooks, single sign-on.</td><td>HR call volume on routine questions drops.</td></tr>
+            <tr><td>Insight</td><td>Question analytics by article, bargaining-prep export, association view.</td><td>The contract gets clearer at the next table.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const CAL={start:new Date(2026,7,12),last:new Date(2027,5,10),off:[['2026-09-07'],['2026-11-11'],['2026-11-23','2026-11-27'],['2026-12-21','2027-01-01'],['2027-01-18'],['2027-02-15'],['2027-03-29','2027-04-02'],['2027-05-31']]};
+const ymd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const OFF=new Set();
+for(const r of CAL.off){const a=ymd(r[0]),b=ymd(r[1]||r[0]);for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))OFF.add(d.toDateString())}
+const isWork=d=>d.getDay()%6!==0&&!OFF.has(d.toDateString());
+const addWork=(d0,n)=>{const d=new Date(d0),step=n<0?-1:1;let k=0;while(k<Math.abs(n)){d.setDate(d.getDate()+step);if(isWork(d))k++}return d};
+const fmt=(d,o={weekday:'long',month:'long',day:'numeric'})=>d.toLocaleDateString('en-US',o);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+
+const DOC=[
+{id:'a7',n:'Article 7',t:'Hours of employment',s:[
+ ['7.1','The workday for unit members shall be seven (7) hours and twenty (20) minutes, including a duty-free lunch period of not less than thirty (30) uninterrupted minutes.'],
+ ['7.3','Each elementary unit member shall receive not less than two hundred forty (240) minutes of preparation time per week, in blocks of not less than thirty (30) minutes. Each secondary unit member shall receive one (1) preparation period per day.'],
+ ['7.4','When a site administrator requires a unit member to cover a class during the unit member\'s preparation time, the administrator shall first seek volunteers, shall then assign coverage by equitable rotation, and the unit member shall be compensated at the hourly rate for each period of preparation time lost.'],
+ ['7.5','Site staff meetings shall not exceed four (4) per month or one (1) per week, shall not exceed sixty (60) minutes, and shall be held in person. An agenda shall be distributed not less than twenty-four (24) hours in advance.','Amended by MOU 25-03: two of the four monthly meetings may be held virtually.'],
+ ['7.6','A unit member may leave the site before the end of the workday with the prior approval of the site administrator, which shall not be unreasonably denied.']]},
+{id:'a9',n:'Article 9',t:'Class size',s:[
+ ['9.2','Class size shall not exceed: TK–3, twenty-four (24); grades 4–6, thirty (30); grades 7–12, thirty-four (34), except in physical education and performing ensembles.'],
+ ['9.4','Where a class exceeds the limit in 9.2 after the twentieth (20th) school day, the District shall notify the Association within ten (10) working days and shall either remedy the overage or compensate the unit member at fifteen dollars ($15) per student over the limit per day until it is remedied.']]},
+{id:'a10',n:'Article 10',t:'Evaluation',s:[
+ ['10.3','Unit members to be evaluated in a given school year shall be notified in writing no later than the thirtieth (30th) school day.'],
+ ['10.5','A formal observation shall be preceded by not less than two (2) working days\' written notice and a pre-observation conference at which the lesson to be observed is discussed.'],
+ ['10.6','The evaluator shall provide a written observation report within ten (10) working days of the observation. The unit member may submit a written response within ten (10) working days of receipt, which shall be attached to the report.'],
+ ['10.8','The final written evaluation shall be delivered and discussed no later than thirty (30) calendar days before the last school day.']]},
+{id:'a12',n:'Article 12',t:'Grievance procedure',s:[
+ ['12.4','A grievance shall be presented informally within twenty (20) working days after the grievant knew or reasonably should have known of the act or omission giving rise to it.'],
+ ['12.5','Level I. If unresolved informally, the grievant may present the grievance in writing to the site administrator, who shall meet with the grievant and shall respond in writing within ten (10) working days of receipt.'],
+ ['12.6','Level II. Within ten (10) working days of the Level I response, the grievant may appeal in writing to the Superintendent or designee.'],
+ ['12.9','If the District fails to respond within the time limits of any level, the grievant may proceed to the next level.'],
+ ['12.10','No reprisal of any kind shall be taken against any person for participation in the grievance procedure.']]},
+{id:'a14',n:'Article 14',t:'Personnel files and representation',s:[
+ ['14.2','A unit member shall be entitled to Association representation at any meeting which the unit member reasonably believes may lead to discipline. The meeting may be postponed up to two (2) working days to secure a representative.'],
+ ['14.4','No derogatory material shall be placed in a unit member\'s personnel file unless the unit member has been given a copy and ten (10) working days to review it and attach a written response.']]},
+{id:'a16',n:'Article 16',t:'Leaves',s:[
+ ['16.2','Each full-time unit member shall be credited with ten (10) days of sick leave per school year.'],
+ ['16.5','Up to seven (7) days of accrued sick leave per year may be used for personal necessity. Except in an emergency, the unit member shall give forty-eight (48) hours\' notice. Personal necessity leave shall not be used on the school day immediately before or after a holiday or recess without the prior approval of the site administrator.']]},
+{id:'a18',n:'Article 18',t:'Supervision duties',s:[
+ ['18.2','Supervision duties shall be assigned by equitable rotation and shall not exceed sixty (60) minutes per week for any unit member.'],
+ ['18.3','Unit members shall attend two (2) evening events per year, Back to School Night and Open House, which shall not count toward the workday.']]},
+{id:'mou',n:'MOU 25-03',t:'Virtual staff meetings',kind:'mou',s:[
+ ['MOU 25-03','Effective January 6, 2025, and notwithstanding Section 7.5, up to two (2) of the four (4) monthly site staff meetings may be held by videoconference, provided the agenda states the format.']]},
+{id:'res',n:'Resolution 23-04',t:'Grievance resolution, Level II',kind:'ruling',s:[
+ ['Res. 23-04','The parties agree that coverage of any portion of a preparation period constitutes the loss of the full period for purposes of Section 7.4.']]}
+];
+const SEC={};for(const a of DOC)for(const s of a.s)SEC[s[0]]={art:a,text:s[1],note:s[2]};
+
+const I=[
+{q:'A teacher filed a grievance. When is my response due?',k:['grievance','grieve','grievant','level i','respond','response'],basis:'contract',
+ short:'Meet with the teacher and answer in writing within 10 working days of receiving it. If you miss it, the teacher can skip straight to Level II.',
+ cites:['12.5','12.9','12.10'],clock:{n:10,label:'Written Level I response due',from:'Received today'},
+ steps:['Date-stamp the grievance when you receive it.','Schedule the Level I meeting early; the meeting and the written response share the same 10 days.','Send a copy to HR the day it arrives.','Nothing about the teacher\'s duties or evaluation changes because they filed (12.10).']},
+{q:'Can I ask a teacher to cover a class during their prep period?',k:['prep','preparation','cover','coverage','substitute','sub '],basis:'mou',
+ short:'Yes. Ask for volunteers first, then assign by fair rotation, and pay the hourly rate for each prep period lost. Covering any part of a period counts as losing the whole period.',
+ cites:['7.4','Res. 23-04','7.3'],clock:null,
+ steps:['Post the coverage need and take a volunteer if one comes forward.','Otherwise assign the next person on the site rotation list and log it.','Submit a full period of pay even if the coverage was 20 minutes.']},
+{q:'How much notice do I need before a formal observation?',k:['observation','observe','observing','walkthrough','notice before'],basis:'contract',
+ short:'At least two working days\' written notice, plus a pre-observation conference about the lesson. Your written report is then due within 10 working days.',
+ cites:['10.5','10.6'],clock:{n:2,label:'Earliest formal observation',from:'Notice given today'},
+ steps:['Send written notice with the date and period.','Hold the pre-observation conference before the observation.','Calendar the report deadline the day you observe.']},
+{q:'How many staff meetings can I hold, and can they be on Zoom?',k:['staff meeting','meeting','meetings','zoom','virtual','online','videoconference'],basis:'mou',
+ short:'Up to four a month, one a week, 60 minutes each, agenda out 24 hours ahead. Since MOU 25-03, two of the four may be virtual if the agenda says so.',
+ cites:['7.5','MOU 25-03'],clock:null,
+ steps:['Count the meetings already held this month.','State the format on the agenda when a meeting is virtual.','Send the agenda at least 24 hours before.']},
+{q:'A teacher wants their union rep at our meeting. Do I have to wait?',k:['rep','representative','representation','union','association','weingarten','discipline'],basis:'contract',
+ short:'If the teacher reasonably believes the meeting could lead to discipline, yes. You can postpone up to two working days for them to get a representative.',
+ cites:['14.2'],clock:{n:2,label:'Latest date to reschedule to',from:'Request made today'},
+ steps:['Stop the meeting and reschedule; do not continue without the representative.','Tell HR before the rescheduled meeting.']},
+{q:'Can I put a memo in a teacher\'s personnel file?',k:['memo','file','personnel','letter','reprimand','derogatory','write up','write-up'],basis:'contract',
+ short:'Only after giving the teacher a copy and ten working days to review it and attach a response.',
+ cites:['14.4'],clock:{n:10,label:'Earliest date it can be filed',from:'Copy given today'},
+ steps:['Give the copy and record the date it was received.','Attach any response the teacher submits.','Talk to HR first: a derogatory memo is the start of a disciplinary record.']},
+{q:'My 2nd grade class has 26 students. What do I do?',k:['class size','students','overage','over the limit','enrollment','too many','26'],basis:'contract',
+ short:'TK–3 is capped at 24. After the 20th school day the district must notify the association within 10 working days and either fix the overage or pay $15 per extra student per day.',
+ cites:['9.2','9.4'],clock:null,
+ steps:['Report the overage to HR and enrollment the day you see it.','For 26 students the stipend would be $30 a day until remedied.']},
+{q:'A teacher wants a personal day the Friday before winter break.',k:['personal day','personal necessity','day off','before break','before a holiday','leave','sick'],basis:'contract',
+ short:'It needs your prior approval: personal necessity leave can\'t fall on the day before or after a recess without it. Otherwise 48 hours\' notice is required, up to 7 days a year.',
+ cites:['16.5'],clock:null,
+ steps:['Decide on the request, in writing.','Apply the same standard to every similar request this year.']},
+{q:'When is the final evaluation due?',k:['final evaluation','evaluation','evaluate','eval','summative'],basis:'contract',
+ short:'Delivered and discussed at least 30 calendar days before the last school day.',
+ cites:['10.8','10.3'],clock:{cal:30,label:'Final evaluations due',from:'Last school day, '+fmt(CAL.last,{month:'long',day:'numeric'})}},
+{q:'How much supervision duty can I assign?',k:['duty','duties','supervision','yard','lunch duty','bus'],basis:'contract',
+ short:'No more than 60 minutes a week per teacher, assigned by fair rotation.',
+ cites:['18.2'],clock:null,steps:['Keep the rotation schedule posted where staff can see it.']}
+];
+
+const STOP=new Set('a an the i my me to of for in on at is it can do does how what when who we our their they a teacher teachers be have has with or and if this that'.split(' '));
+const words=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+
+const pages=document.getElementById('pages'),toc=document.getElementById('toc'),ans=document.getElementById('ans');
+pages.innerHTML=DOC.map(a=>`<div class="art ${a.kind||''}" id="${a.id}"><h4>${a.n} · ${a.t}</h4>${a.s.map(s=>`<p class="sec" data-s="${s[0]}">${a.kind?'':`<b>${s[0]}</b>`}${s[1]}${s[2]?`<span class="note">${s[2]}</span>`:''}</p>`).join('')}</div>`).join('');
+toc.innerHTML=DOC.map(a=>`<button type="button" data-a="${a.id}">${a.kind?a.n:a.n.replace('Article ','Art. ')}</button>`).join('');
+const goSec=el=>{if(!el)return;pages.scrollTo({top:el.offsetTop-pages.offsetTop-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const art=el.closest('.art');toc.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a===art.id))};
+toc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goSec(document.getElementById(b.dataset.a))});
+
+document.getElementById('chips').innerHTML=I.slice(0,4).map((x,i)=>`<button type="button" data-i="${i}">${esc(x.q)}</button>`).join('');
+
+const BASIS={contract:'Answered by the agreement',mou:'Agreement, as amended or interpreted',none:'Not addressed by the agreement'};
+const strip=(c)=>{
+ if(c.cal){const due=new Date(CAL.last);due.setDate(due.getDate()-c.cal);
+  return `<div class="clock"><h3>The clock</h3><div class="due"><b>${fmt(due)}</b><span>${c.label} · 30 calendar days before ${c.from.replace('Last school day, ','')}</span></div></div>`}
+ const end=addWork(today,c.n);const cells=[];
+ for(let d=new Date(today),k=0;d<=end;d.setDate(d.getDate()+1)){
+  const s=d.getTime()===today.getTime(),w=isWork(d)&&!s;if(w)k++;
+  const lab=d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'});
+  cells.push(`<div class="d ${s?'s':d.getTime()===end.getTime()?'end':w?'w':'off'}" title="${fmt(d)}">${s?'Today':w?k:''}<br>${lab}</div>`)}
+ return `<div class="clock"><h3>The clock</h3><div class="due"><b>${fmt(end)}</b><span>${c.label} · ${c.n} working days · ${c.from}</span></div>
+ <div class="strip">${cells.join('')}</div><div class="key"><span>Numbered: counted working days</span><span>Hatched: weekends and calendar holidays, not counted</span></div></div>`};
+
+const quote=id=>{const s=SEC[id];if(!s)return'';const am=!!s.note;
+ return `<div class="quote ${am?'am':''}"><p>${s.text}</p><button class="cite" type="button" data-s="${id}">${s.art.kind?s.art.n:'Section '+id} · ${s.art.t}</button>${am?` <span class="small">· ${s.note}</span>`:''}</div>`};
+
+let last=null;
+const render=(x,typed)=>{
+ last={q:typed||x.q,cites:x.cites};
+ pages.querySelectorAll('.sec').forEach(p=>p.classList.toggle('hit',x.cites.includes(p.dataset.s)));
+ ans.innerHTML=`<p class="q">You asked: ${esc(typed||x.q)}</p><span class="basis ${x.basis}">${BASIS[x.basis]}</span>
+ <p class="short">${x.short}</p><h3>What the agreement says</h3>${x.cites.map(quote).join('')}
+ ${x.clock?strip(x.clock):''}${x.steps?`<h3>Before you act</h3><ol class="steps">${x.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+ <div class="foot"><span>Not legal advice. Unsure, or anything near discipline: confirm with HR.</span><button class="ghost" type="button" id="hr">Copy for HR</button></div>`;
+ goSec(pages.querySelector(`.sec[data-s="${CSS.escape(x.cites[0])}"]`));
+};
+const ask=q=>{
+ const t=' '+q.toLowerCase()+' ';let best=null,bs=0;
+ for(const x of I){let s=0;for(const k of x.k)if(t.includes(k))s+=k.includes(' ')?2:1.5;if(s>bs){bs=s;best=x}}
+ if(best&&bs>=1.5)return render(best,q);
+ const qw=words(q);const scored=Object.entries(SEC).map(([id,s])=>{const w=new Set(words(s.text+' '+s.art.t));return[id,qw.filter(x=>w.has(x)).length]}).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ render({basis:'none',cites:scored.map(e=>e[0]),clock:null,
+  short:scored.length?'The agreement doesn\'t answer this directly. These are the closest sections; treat this as a question for HR.':'Nothing in the agreement speaks to this. That usually means it is a management decision or governed by board policy or law. Ask HR before acting.',
+  steps:['Send the question to HR with the sections below attached.']},q);
+};
+document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('qin').value.trim();if(v)ask(v)});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=I[+b.dataset.i];document.getElementById('qin').value=x.q;render(x)});
+ans.addEventListener('click',async e=>{
+ const c=e.target.closest('.cite');if(c)return goSec(pages.querySelector(`.sec[data-s="${CSS.escape(c.dataset.s)}"]`));
+ if(e.target.id==='hr'&&last){const txt=`Question from a site administrator: ${last.q}\nSections cited: ${last.cites.join(', ')||'none found'}\nCertificated unit agreement 2024–2027`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked here'}}
+});
+
+const B=[['Art. 7 Hours, prep, meetings',142],['Art. 14 Files and representation',96],['Art. 16 Leaves',88],['Art. 10 Evaluation',71],['Art. 12 Grievance',39],['Art. 9 Class size',27],['Art. 18 Supervision',22]];
+const mx=Math.max(...B.map(b=>b[1]));
+document.getElementById('bars').innerHTML=B.map(b=>`<span>${b[0]}</span><div class="bar" style="width:${b[1]/mx*100}%"></div><span class="num">${b[1]}</span>`).join('');
+
+document.getElementById('qin').value=I[0].q;render(I[0]);
+}
+</script>
+</body>
+</html>
